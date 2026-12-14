@@ -22,7 +22,8 @@ def metric(s):
     return (len(s),s.count('“'),sum(len(t) for t in re.findall('“([^”]+)”',s))/len(s))
 def dist(a,b):
     return abs(a[0]-b[0])/45+abs(a[1]-b[1])/3+abs(a[2]-b[2])*4
-a=list(blocks(Path('正文/081.md').read_text()))
+candidate=Path(sys.argv[2] if len(sys.argv)>2 else '正文/081.md')
+a=list(blocks(candidate.read_text()))
 rng.shuffle(a); allold=[]
 for i in range(1,81):
     for j,t in blocks((root/'text'/f'正文{i:03}.txt').read_text()):
